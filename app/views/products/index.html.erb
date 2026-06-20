@@ -1,0 +1,68 @@
+<h1 class="text-center mb-5 fw-bold">Shop by Category</h1>
+
+<div class="container">
+
+  <% @categories.each do |category| %>
+    <h3 class="mt-4 mb-3 fw-semibold"><%= category.name %></h3>
+
+    <div class="row">
+      <% category.products.each do |product| %>
+        <% next if product.name.downcase == "camera" %>
+
+        <div class="col-md-3 mb-4">
+          <div class="card shadow rounded-4 p-3 text-center h-100">
+
+            <% name = product.name.downcase %>
+
+            <% image =
+              case name
+              when "iphone" then "iphone.jpg"
+              when "laptop" then "laptop.jpg"
+              when "tv" then "tv.jpg"
+              when "headphones" then "headphones.jpg"
+              when "camera" then "camera.jpg"
+
+              when "jeans" then "jeans.jpg"
+              when "jacket" then "jacket.jpg"
+              when "shirt" then "shirt.jpg"
+              when "hoodie" then "hoodie.jpg"
+
+              when "face cream" then "cream.jpg"
+              when "perfume" then "perfume.jpg"
+              when "foundation" then "foundation.jpg"
+              when "face wash" then "face.jpg"
+
+              when "sneakers" then "sneakers.jpg"
+              when "sandals" then "sandals.jpg"
+              when "slippers" then "slippers.jpg"
+              when "formal shoes" then "formal.jpg"
+
+              when "sunglasses" then "glasses.jpg"
+              when "wallet" then "wallets.jpg"
+              when "backpack" then "bag.jpg"
+              when "cap" then "cap.jpg"
+
+              else "iphone.jpg"
+            end %>
+
+            <%= image_tag image,
+                class: "img-fluid mb-3 rounded",
+                style: "height:150px; object-fit:cover;" %>
+
+            <h6 class="fw-bold"><%= product.name %></h6>
+            <p class="text-muted"><%= product.description %></p>
+            <h5 class="text-primary">₹<%= product.price %></h5>
+
+            <%= button_to "Add to Cart",
+                cart_items_path(product_id: product.id),
+                method: :post,
+                class: "btn btn-primary w-100 rounded-pill mt-2" %>
+
+          </div>
+        </div>
+
+      <% end %>
+    </div>
+  <% end %>
+
+</div>

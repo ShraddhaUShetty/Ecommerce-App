@@ -1,0 +1,18 @@
+<h2 class="text-center mt-4">Payment Page</h2>
+
+<div class="container mt-4">
+
+  <% total = 0 %>
+
+  <% @items.each do |item| %>
+    <% total += item.product.price * item.quantity %>
+  <% end %>
+
+  <h4>Total Amount: ₹<%= total %></h4>
+
+  <%= button_to "Pay Now",
+      confirm_payment_orders_path,
+      method: :post,
+      class: "btn btn-success mt-3" %>
+
+</div>

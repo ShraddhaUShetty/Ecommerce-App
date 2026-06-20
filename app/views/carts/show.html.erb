@@ -1,0 +1,58 @@
+<h1 class="text-center mb-5 fw-bold">Your Cart</h1>
+
+<div class="container">
+
+  <% if @items.present? && @items.any? %>
+
+    <% total = 0 %>
+
+    <% @items.each do |item| %>
+
+      <div class="card mb-3 p-3 d-flex flex-row justify-content-between align-items-center shadow-sm rounded-4">
+
+        <div>
+          <h5 class="fw-bold mb-1"><%= item.product.name %></h5>
+          <p class="text-muted mb-0">
+            ₹<%= item.product.price %> × <%= item.quantity %>
+          </p>
+        </div>
+
+        <div class="text-end">
+
+          <div class="fw-semibold text-primary mb-2">
+            ₹<%= item.product.price * item.quantity %>
+          </div>
+
+          <%= button_to "Remove",
+              cart_item_path(item),
+              method: :delete,
+              class: "btn btn-danger btn-sm rounded-pill" %>
+
+        </div>
+
+      </div>
+
+      <% total += item.product.price * item.quantity %>
+
+    <% end %>
+
+    <div class="text-end mt-4">
+      <h3 class="fw-bold">Total: ₹<%= total %></h3>
+    </div>
+
+    <!-- PAYMENT BUTTON -->
+    <div class="text-end mt-3">
+      <%= link_to "Proceed to Payment",
+          payment_orders_path,
+          class: "btn btn-success px-4 rounded-pill" %>
+    </div>
+
+  <% else %>
+
+    <div class="text-center mt-5">
+      <h4 class="text-muted">Your cart is empty</h4>
+    </div>
+
+  <% end %>
+
+</div>
